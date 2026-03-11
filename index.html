@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Engineering Awareness | Diploma Project</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00f2fe;
+            --secondary-color: #4facfe;
+            --bg-color: #0b0f19;
+            --surface-color: #1a1f2e;
+            --text-color: #ffffff;
+            --text-muted: #a0aec0;
+            --danger: #ff4b4b;
+            --success: #00e676;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        nav .logo i {
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.7s;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.2);
+            transition: all 0.3s;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.9s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 242, 254, 0.4);
+        }
+
+        /* Section Global */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            border-radius: 2px;
+        }
+
+        /* Types Section (Cards) */
+        .types-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface-color);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(79, 172, 254, 0.1), rgba(0, 242, 254, 0.1));
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: transform 0.4s;
+        }
+
+        .card:hover i {
+            transform: scale(1.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Prevention Section */
+        .prevention-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .prevention-content {
+            flex: 1;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .prevention-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .prevention-content.visible,
+        .prevention-image.visible {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+
+        .prevention-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .prevention-list li {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .prevention-list li::before {
+            content: '\f058';
+            font-family: 'FontAwesome';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--success);
+            font-size: 1.5rem;
+        }
+
+        .shield-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .shield {
+            font-size: 15rem;
+            color: transparent;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            -webkit-background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(0, 242, 254, 0.5));
+            animation: pulse 2s infinite;
+        }
+
+        /* Interactive Quiz Section */
+        .quiz-section {
+            background: var(--surface-color);
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .quiz-container.visible {
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .question {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: var(--surface-color);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            background: rgba(0, 242, 254, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .option-btn.correct {
+            background: rgba(0, 230, 118, 0.2);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .option-btn.wrong {
+            background: rgba(255, 75, 75, 0.2);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            min-height: 24px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #080b13;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.4));
+            }
+
+            50% {
+                transform: scale(1.05);
+                filter: drop-shadow(0 0 40px rgba(0, 242, 254, 0.8));
+            }
+
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.4));
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .prevention-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .prevention-list li {
+                text-align: left;
+            }
+
+            nav ul {
+                display: none;
+                /* simple hidden nav for mobile */
+            }
+
+            nav {
+                padding: 20px;
+            }
+        }
+
+        /* Glitch effect on hover for logo */
+        .logo:hover {
+            animation: glitch 0.3s linear infinite;
+        }
+
+        @keyframes glitch {
+            0% {
+                transform: translate(0)
+            }
+
+            20% {
+                transform: translate(-2px, 2px) text-shadow: 2px 0 var(--primary-color)
+            }
+
+            40% {
+                transform: translate(-2px, -2px)
+            }
+
+            60% {
+                transform: translate(2px, 2px) text-shadow: -2px 0 var(--danger)
+            }
+
+            80% {
+                transform: translate(2px, -2px)
+            }
+
+            100% {
+                transform: translate(0)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Particles Background container -->
+    <div id="particles-js"></div>
+
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-user-secret"></i>
+            SecurAware
+        </a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#types">Threats</a></li>
+            <li><a href="#prevention">Prevention</a></li>
+            <li><a href="#quiz">Test Yourself</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Hackers Target You,<br>Not Just Systems.</h1>
+        <p>Social Engineering is the art of manipulating people so they give up confidential information. Awareness is
+            your first line of defense.</p>
+        <a href="#types" class="btn">Discover Threats <i class="fa-solid fa-arrow-down"
+                style="margin-left: 8px;"></i></a>
+    </section>
+
+    <section id="types">
+        <h2 class="section-title">Common Vectors of Attack</h2>
+        <div class="types-container">
+            <!-- Card 1 -->
+            <div class="card fade-element">
+                <i class="fa-solid fa-envelope-open-text"></i>
+                <h3>Phishing</h3>
+                <p>Fraudulent communications designed to appear as if originating from a trusted source, tricking
+                    victims into revealing sensitive data.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="card fade-element" style="transition-delay: 0.1s;">
+                <i class="fa-solid fa-gift"></i>
+                <h3>Baiting</h3>
+                <p>Using false promises (like free movie downloads or USB drives left in public) to pique a victim's
+                    greed or curiosity.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="card fade-element" style="transition-delay: 0.2s;">
+                <i class="fa-solid fa-mask"></i>
+                <h3>Pretexting</h3>
+                <p>When an attacker fabricates a scenario (a pretext) to engage a victim and extract information or
+                    influence behavior.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="card fade-element" style="transition-delay: 0.3s;">
+                <i class="fa-solid fa-door-open"></i>
+                <h3>Tailgating</h3>
+                <p>Physical security breach where an unauthorized person follows an authorized person into a restricted
+                    area effortlessly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prevention">
+        <h2 class="section-title">How to Protect Yourself</h2>
+        <div class="prevention-container">
+            <div class="prevention-content slide-left">
+                <h3>Build Your Human Firewall</h3>
+                <p style="color: var(--text-muted); margin-top: 15px; font-size: 1.1rem;">Technology alone cannot stop a
+                    targeted social engineering attack. Education and skepticism are your best tools.</p>
+                <ul class="prevention-list">
+                    <li><strong>Verify Identities:</strong> Always verify the identity of the person asking for
+                        sensitive information.</li>
+                    <li><strong>Think Before Clicking:</strong> Hover over links in emails to check the actual
+                        destination before acting.</li>
+                    <li><strong>Zero Trust:</strong> Don't automatically trust unsolicited communications, even if they
+                        appear urgent.</li>
+                    <li><strong>Secure Devices:</strong> Never plug untrusted USB drives into your computer system.</li>
+                </ul>
+            </div>
+            <div class="prevention-image slide-right">
+                <div class="shield-container">
+                    <i class="fa-solid fa-shield-halved shield"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz" class="quiz-section">
+        <h2 class="section-title">Quick Awareness Check</h2>
+        <div class="quiz-container pop-element">
+            <div class="question">
+                You receive an urgent email from "IT Dept" asking you to click a link to prevent your account from being
+                deleted in 24 hours. What do you do?
+            </div>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(this, false)">Click the link immediately to save my
+                    account.</button>
+                <button class="option-btn" onclick="checkAnswer(this, true)">Do not click. Contact IT directly via a
+                    known phone number or separate email.</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">Forward it to all my colleagues to warn
+                    them.</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">Reply to the email and ask if it's
+                    real.</button>
+            </div>
+            <div id="result"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Social Engineering Awareness Project. Designed for Diploma Presentation.</p>
+    </footer>
+
+    <!-- Particles.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize Particles Background
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00f2fe" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#4facfe",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": true,
+                    "out_mode": "out"
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" }
+                },
+                "modes": {
+                    "grab": { "distance": 140, "line_linked": { "opacity": 0.5 } }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // Scroll animations using Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Elements to animate
+        document.querySelectorAll('.fade-element, .slide-left, .slide-right, .pop-element').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(11, 15, 25, 0.95)';
+                nav.style.padding = '15px 50px';
+                nav.style.boxShadow = '0 5px 20px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'rgba(11, 15, 25, 0.8)';
+                nav.style.padding = '20px 50px';
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Quiz Logic
+        let answered = false;
+        function checkAnswer(btn, isCorrect) {
+            if (answered) return;
+
+            const buttons = document.querySelectorAll('.option-btn');
+            const resultDiv = document.getElementById('result');
+
+            buttons.forEach(b => {
+                b.style.pointerEvents = 'none'; // disable clicks
+                if (b.getAttribute('onclick').includes('true')) {
+                    b.classList.add('correct');
+                }
+            });
+
+            if (isCorrect) {
+                resultDiv.innerHTML = '<span style="color: var(--success);"><i class="fa-solid fa-check-circle"></i> Correct! Always verify unexpected requests independently.</span>';
+            } else {
+                btn.classList.add('wrong');
+                resultDiv.innerHTML = '<span style="color: var(--danger);"><i class="fa-solid fa-times-circle"></i> Incorrect. Scammers create a false sense of urgency. Verify directly with IT!</span>';
+            }
+
+            answered = true;
+        }
+    </script>
+</body>
+
+</html>
